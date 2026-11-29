@@ -1,0 +1,479 @@
+@import 'tailwindcss';
+
+/* ============================================================
+   Token desain — Tema Desain bagian 5 sampai 7
+   ============================================================ */
+@theme {
+  --color-bg: #dcdcdc;
+  --color-surface: #ffffff;
+  --color-primary: #dc4b3a;
+  --color-on-primary: #111111;
+  --color-ink: #111111;
+  --color-muted: #4a4a4a;
+  --color-line: #111111;
+  --color-success: #14612d;
+  --color-danger: #b3261e;
+
+  --color-night: #121212;
+  --color-night-surface: #1c1c1c;
+  --color-night-ink: #f2f2f2;
+  --color-night-muted: #b5b5b5;
+  --color-night-line: #3a3a3a;
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 24px;
+  --radius-field: 12px;
+
+  --shadow-card: 0 12px 32px rgb(0 0 0 / 0.12);
+  --shadow-soft: 0 4px 18px rgb(0 0 0 / 0.08);
+}
+
+/* ============================================================
+   Dasar
+   ============================================================ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+/* ============================================================
+   Komponen tata letak dan tipografi
+   (di layer components agar utility Tailwind tetap bisa menimpa)
+   ============================================================ */
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+
+  @media (min-width: 1024px) {
+    .container-page {
+      padding-inline: 48px;
+    }
+  }
+
+  .section {
+    padding-block: 80px;
+  }
+
+  @media (min-width: 1024px) {
+    .section {
+      padding-block: 160px;
+    }
+  }
+
+  .section-sm {
+    padding-block: 56px;
+  }
+
+  @media (min-width: 1024px) {
+    .section-sm {
+      padding-block: 96px;
+    }
+  }
+
+  .display {
+    font-family: var(--font-sans);
+    font-variation-settings: 'wdth' 125;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 0.9;
+  }
+
+  .display-tight {
+    line-height: 0.82;
+  }
+
+  .heading {
+    font-family: var(--font-sans);
+    font-variation-settings: 'wdth' 118;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+  }
+
+  .label {
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    line-height: 1.3;
+  }
+
+  @media (min-width: 1024px) {
+    .label {
+      font-size: 14px;
+    }
+  }
+
+  .prose-read {
+    max-width: 68ch;
+    line-height: 1.65;
+  }
+
+  /* Garis luar judul berongga (Tema Desain bagian 7) */
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: clamp(1px, 0.02em, 2px) var(--color-ink);
+    paint-order: stroke fill;
+  }
+
+  .text-outline-night {
+    color: transparent;
+    -webkit-text-stroke: clamp(1px, 0.02em, 2px) var(--color-night-ink);
+    paint-order: stroke fill;
+  }
+
+  /* Ornamen */
+  .ornament-plus {
+    position: absolute;
+    color: color-mix(in srgb, var(--color-ink) 55%, transparent);
+    font-size: 20px;
+    line-height: 1;
+    font-weight: 400;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .ornament-triangle {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-bottom: 12px solid var(--color-ink);
+    opacity: 0.7;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  /* Kartu proyek kipas (Beranda) */
+  .fan-card {
+    transform: rotate(var(--fan-rotate, 0deg)) translateY(var(--fan-y, 0px));
+    transition:
+      transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1),
+      box-shadow 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+    will-change: transform;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .fan-card:hover,
+    .fan-card:focus-visible {
+      transform: rotate(var(--fan-rotate, 0deg))
+        translateY(calc(var(--fan-y, 0px) - 18px)) scale(1.035);
+      z-index: 40;
+    }
+  }
+
+  /* Baris yang bisa digeser (testimoni, kartu di HP) */
+  .scroll-row {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 8px;
+  }
+
+  .scroll-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scroll-row > * {
+    scroll-snap-align: center;
+    flex-shrink: 0;
+  }
+
+  /* Form */
+  .field {
+    width: 100%;
+    border-radius: var(--radius-field);
+    border: 1px solid var(--color-line);
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    padding: 14px 16px;
+    font-size: 16px;
+    line-height: 1.4;
+    transition:
+      box-shadow 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .field::placeholder {
+    color: color-mix(in srgb, var(--color-muted) 70%, transparent);
+  }
+
+  .field:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px
+      color-mix(in srgb, var(--color-primary) 30%, transparent);
+  }
+
+  .field[aria-invalid='true'] {
+    border-color: var(--color-danger);
+    box-shadow: 0 0 0 3px
+      color-mix(in srgb, var(--color-danger) 18%, transparent);
+  }
+
+  select.field {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 18px;
+    padding-right: 44px;
+  }
+
+  textarea.field {
+    min-height: 148px;
+    resize: vertical;
+  }
+
+  /* Tombol */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 999px;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    transition:
+      transform 0.2s ease,
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
+    cursor: pointer;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .btn-primary:hover {
+    background-color: color-mix(in srgb, var(--color-primary) 88%, black);
+  }
+
+  .btn-outline {
+    background-color: transparent;
+    color: var(--color-ink);
+    border: 1px solid var(--color-ink);
+  }
+
+  .btn-outline:hover {
+    background-color: var(--color-ink);
+    color: var(--color-surface);
+  }
+
+  .btn-outline-light {
+    background-color: transparent;
+    color: var(--color-night-ink);
+    border: 1px solid
+      color-mix(in srgb, var(--color-night-ink) 45%, transparent);
+  }
+
+  .btn-outline-light:hover {
+    background-color: var(--color-night-ink);
+    color: var(--color-night);
+  }
+
+  .btn-lg {
+    padding: 16px 32px;
+    font-size: 15px;
+  }
+
+  /* Lain-lain */
+  .hairline {
+    border-top: 1px solid color-mix(in srgb, var(--color-line) 18%, transparent);
+  }
+
+  .hairline-night {
+    border-top: 1px solid var(--color-night-line);
+  }
+
+  .card {
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+    border: 1px solid color-mix(in srgb, var(--color-line) 10%, transparent);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .card-night {
+    border-radius: var(--radius-card);
+    background-color: var(--color-night-surface);
+    border: 1px solid var(--color-night-line);
+    color: var(--color-night-ink);
+  }
+
+  .link-underline {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .link-underline:hover {
+    text-decoration-color: var(--color-primary);
+    text-decoration-thickness: 2px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .link-underline {
+      transition: text-decoration-color 0.2s ease;
+    }
+  }
+
+  /* Sembunyikan honeypot dari manusia, tetap terbaca bot (Keamanan T-01) */
+  .honeypot {
+    position: absolute !important;
+    left: -9999px !important;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* ============================================================
+   Animasi masuk
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    animation: rise-in 0.75s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+
+  .reveal-fade {
+    animation: fade-in 0.9s ease-out both;
+  }
+
+  .reveal-fan {
+    animation: fan-in 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+}
+
+/* Potret hero: muncul sesaat di belakang judul, lalu menghilang. */
+.hero-portrait {
+  opacity: 0;
+}
+
+.hero-portrait img {
+  filter: grayscale(1) contrast(1.04) drop-shadow(0 22px 32px rgba(17, 17, 17, 0.12));
+}
+
+/* Di layar kecil ruang hero sempit: badan potret dilebur agar tidak menabrak tagline. */
+@media (max-width: 1023px) {
+  .hero-portrait {
+    -webkit-mask-image: linear-gradient(to bottom, #000 46%, transparent 72%);
+    mask-image: linear-gradient(to bottom, #000 46%, transparent 72%);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero-portrait {
+    -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 76%);
+    mask-image: linear-gradient(to bottom, #000 58%, transparent 76%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-portrait {
+    animation: portrait-cycle 9s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-portrait {
+    opacity: 1;
+  }
+}
+
+@keyframes portrait-cycle {
+  0%,
+  6% {
+    opacity: 0;
+  }
+  13%,
+  46% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fan-in {
+  from {
+    opacity: 0;
+    transform: rotate(0deg) translateY(60px) scale(0.94);
+  }
+}

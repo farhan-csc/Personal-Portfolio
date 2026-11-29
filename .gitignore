@@ -35,3 +35,7 @@ yarn-error.log*
 
 # pesanan lokal hasil pengembangan (berisi data pribadi — Keamanan 5)
 /.data/
+
+# File log dan report
+build.log
+*.report.html

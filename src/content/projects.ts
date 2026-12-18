@@ -7,35 +7,35 @@ import type { Project } from './types';
  */
 export const projects: Project[] = [
   {
-    slug: 'kasir-pintar',
-    title: { id: 'Kasir Pintar', en: 'Kasir Pintar' },
+    slug: 'car-rental',
+    title: { id: 'Car Rental', en: 'Car Rental' },
     summary: {
-      id: 'Aplikasi kasir untuk warung dan kedai kecil: catat penjualan, kelola stok, dan lihat rekap harian dari satu layar.',
-      en: 'A point-of-sale app for small shops: record sales, manage stock, and read daily summaries from a single screen.',
+      id: 'Aplikasi penyewaan mobil untuk usaha: pesan mobil, verifikasi pembayaran, kelola armada, dan hitung denda otomatis dalam satu platform.',
+      en: 'A car rental application for businesses: book vehicles, verify payments, manage fleets, and calculate late fees automatically in one platform.',
     },
     description: {
-      id: 'Kasir Pintar lahir dari percakapan dengan pemilik warung yang masih mencatat penjualan di buku tulis. Mereka butuh sesuatu yang lebih cepat daripada buku, tetapi tidak mau aplikasi kasir besar yang penuh menu.\n\nSaya merancang alur tiga ketukan: pilih produk, masukkan jumlah, bayar. Semua yang lain disembunyikan di balik satu menu pengaturan. Rekap harian dikirim sebagai ringkasan teks yang bisa disalin langsung ke WhatsApp.\n\nAplikasi berjalan di browser, termasuk di ponsel Android lama, karena banyak warung tidak punya komputer. Data disimpan di Supabase dengan aturan akses per pemilik usaha.',
-      en: 'Kasir Pintar started from conversations with shop owners who still tracked sales in a paper book. They wanted something faster than paper, but not a bloated POS suite full of menus.\n\nI designed a three-tap flow: pick a product, enter quantity, take payment. Everything else hides behind a single settings menu. The daily recap is delivered as a text summary that can be pasted straight into WhatsApp.\n\nIt runs in the browser, including on older Android phones, because many small shops do not own a computer. Data lives in Supabase with per-owner access rules.',
+      id: 'Horizon Car Rental lahir dari permasalahan pemilik usaha rental mobil yang masih mengandalkan pencatatan manual. Jadwal sewa sering bentrok, bukti transfer tercecer, dan perhitungan denda keterlambatan rawan salah hitung. Mereka butuh sistem yang bisa diandalkan, tetapi tetap sederhana untuk digunakan.\n\nSaya merancang alur tiga langkah: pilih mobil, unggah dokumen, dan verifikasi pembayaran. Semua pengelolaan armada, rekening bank, dan laporan pendapatan dikumpulkan dalam satu dashboard admin. Pelanggan bisa memesan tanpa harus membuat akun, dan notifikasi status pesanan dikirim otomatis lewat WhatsApp dan Email.\n\nAplikasi berjalan di browser dan responsif di ponsel, karena banyak pelanggan mengaksesnya dari HP. Seluruh data transaksi, dokumen KTP/SIM, dan bukti pembayaran disimpan dengan aman menggunakan Laravel dan MySQL, dengan pembatasan akses ketat antara Admin dan Pelanggan.',
+      en: 'Horizon Car Rental was born from the struggles of car rental business owners who still relied on manual bookkeeping. Double bookings were common, payment proofs were scattered, and late fee calculations were prone to errors. They needed a reliable system that was still simple to use.\n\nI designed a three-step flow: choose a car, upload documents, and verify payment. All fleet management, bank accounts, and revenue reports are centralized in one admin dashboard. Customers can book without creating an account, and order status notifications are sent automatically via WhatsApp and Email.\n\nThe application runs in the browser and is responsive on mobile, as many customers access it from their phones. All transaction data, ID documents (KTP/SIM), and payment proofs are securely stored using Laravel and MySQL, with strict access control between Admin and Customers.',
     },
     category: 'web',
-    techStack: ['Next.js', 'TypeScript', 'Supabase', 'Tailwind CSS'],
-    cover: '/images/projects/kasir-pintar-cover.svg',
+    techStack: ['Laravel', 'MySQL', 'Tailwind CSS','Alpine.js'],
+    cover: '/images/projects/Car-rental-1.webp',
     coverAlt: {
-      id: 'Tampilan aplikasi kasir dengan daftar produk dan total penjualan',
-      en: 'Point-of-sale app showing a product list and sales total',
+      id: 'Tampilan aplikasi penyewaan mobil dengan daftar kendaraan dan total pemesanan',
+      en: 'Car rental app showing a list of vehicles and total bookings',
     },
     gallery: [
       {
-        src: '/images/projects/kasir-pintar-1.svg',
-        alt: { id: 'Layar kasir dengan keranjang belanja', en: 'Checkout screen with a shopping cart' },
+        src: '/images/projects/Dashboard-car-rental.webp',
+        alt: { id: 'Dashboard admin Horizon Car Rental menampilkan total pendapatan, grafik transaksi, dan daftar mobil terlaris', en: 'Horizon Car Rental admin dashboard showing total revenue, transaction chart, and top-selling cars' },
       },
       {
-        src: '/images/projects/kasir-pintar-2.svg',
-        alt: { id: 'Rekap penjualan harian dalam bentuk grafik batang', en: 'Daily sales recap shown as a bar chart' },
+        src: '/images/projects/Pemesanan-car-rental.webp',
+        alt: { id: 'Halaman detail mobil BMW M4 Competition dengan form pemesanan dan kalkulator total biaya sewa', en: 'BMW M4 Competition car detail page with booking form and rental cost calculator' },
       },
     ],
-    demoUrl: 'https://example.com/kasir-pintar',
-    repoUrl: 'https://github.com/muhammadfarhan/kasir-pintar',
+    demoUrl: 'https://example.com/car-rental',
+    repoUrl: 'https://github.com/farhan-csc/Car---Rental-Project',
     featured: true,
     year: 2026,
     role: { id: 'Desain & pengembangan penuh', en: 'Design & full-stack development' },

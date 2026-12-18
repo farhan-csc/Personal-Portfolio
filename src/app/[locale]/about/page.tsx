@@ -45,7 +45,7 @@ export default async function AboutPage({
           <div>
             <div className="overflow-hidden rounded-card border border-ink/10 bg-surface shadow-soft">
               <img
-                src="/images/farhan-portrait.svg"
+                src="/images/farhan-portrait.webp"
                 alt={dict.about.photoAlt}
                 className="aspect-[4/5] w-full object-cover"
                 loading="eager"

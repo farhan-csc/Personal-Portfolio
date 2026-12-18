@@ -30,7 +30,7 @@ export const projects: Project[] = [
         alt: { id: 'Dashboard admin Horizon Car Rental menampilkan total pendapatan, grafik transaksi, dan daftar mobil terlaris', en: 'Horizon Car Rental admin dashboard showing total revenue, transaction chart, and top-selling cars' },
       },
       {
-        src: '/images/projects/Pemesanan-car-rental.webp',
+        src: '/images/projects/Car-rental-full.webp',
         alt: { id: 'Halaman detail mobil BMW M4 Competition dengan form pemesanan dan kalkulator total biaya sewa', en: 'BMW M4 Competition car detail page with booking form and rental cost calculator' },
       },
     ],

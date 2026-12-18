@@ -61,7 +61,7 @@ def main() -> None:
     # Peran dan tautan
     draw.text(
         (80, 512),
-        "Pengembang web & mobile · Pendampingan akademik",
+        "Pengembang web, mobile, & AI · Pendampingan akademik",
         font=role_font,
         fill=MUTED,
     )

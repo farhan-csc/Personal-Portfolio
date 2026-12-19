@@ -34,7 +34,7 @@ export const projects: Project[] = [
         alt: { id: 'Halaman detail mobil BMW M4 Competition dengan form pemesanan dan kalkulator total biaya sewa', en: 'BMW M4 Competition car detail page with booking form and rental cost calculator' },
       },
     ],
-    demoUrl: 'https://example.com/car-rental',
+    demoUrl: 'https://car-rental-project-production-8b566515.up.railway.app',
     repoUrl: 'https://github.com/farhan-csc/Car---Rental-Project',
     featured: true,
     year: 2026,

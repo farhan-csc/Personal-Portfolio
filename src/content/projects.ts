@@ -36,6 +36,7 @@ export const projects: Project[] = [
     ],
     demoUrl: 'https://car-rental-project-production-8b566515.up.railway.app',
     repoUrl: 'https://github.com/farhan-csc/Car---Rental-Project',
+    videoUrl: 'https://youtube.com/watch?v=xxxxx',
     featured: true,
     year: 2026,
     role: { id: 'Desain & pengembangan penuh', en: 'Design & full-stack development' },

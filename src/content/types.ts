@@ -24,6 +24,7 @@ export type Project = {
   gallery: ProjectImage[];
   demoUrl?: string;
   repoUrl?: string;
+  videoUrl?: string;
   featured: boolean;
   year: number;
   role: Localized;

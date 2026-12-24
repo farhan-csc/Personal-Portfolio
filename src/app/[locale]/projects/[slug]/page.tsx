@@ -164,7 +164,7 @@ export default async function ProjectDetailPage({
 
           <section className="mt-12 lg:mt-16">
             <h2 className="label text-muted">{dict.projectDetail.links}</h2>
-            {project.demoUrl || project.repoUrl ? (
+            {project.demoUrl || project.repoUrl || project.videoUrl ? (
               <div className="mt-4 flex flex-wrap gap-3">
                 {project.demoUrl ? (
                   <a
@@ -187,6 +187,18 @@ export default async function ProjectDetailPage({
                   >
                     <GitHubIcon className="h-4 w-4" />
                     {dict.common.repo}
+                    <span className="sr-only">({dict.common.external})</span>
+                  </a>
+                ) : null}
+                {project.videoUrl ? (
+                  <a
+                    href={project.videoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-outline"
+                  >
+                    {dict.common.video}
+                    <ArrowUpRight className="h-4 w-4" />
                     <span className="sr-only">({dict.common.external})</span>
                   </a>
                 ) : null}

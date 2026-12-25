@@ -17,6 +17,7 @@ export type Project = {
   title: Localized;
   summary: Localized;
   description: Localized;
+  nextSteps?: Localized[];
   category: ProjectCategory;
   techStack: string[];
   cover: string;

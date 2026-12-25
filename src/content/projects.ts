@@ -14,9 +14,31 @@ export const projects: Project[] = [
       en: 'A car rental application for businesses: book vehicles, verify payments, manage fleets, and calculate late fees automatically in one platform.',
     },
     description: {
-      id: 'Horizon Car Rental lahir dari permasalahan pemilik usaha rental mobil yang masih mengandalkan pencatatan manual. Jadwal sewa sering bentrok, bukti transfer tercecer, dan perhitungan denda keterlambatan rawan salah hitung. Mereka butuh sistem yang bisa diandalkan, tetapi tetap sederhana untuk digunakan.\n\nSaya merancang alur tiga langkah: pilih mobil, unggah dokumen, dan verifikasi pembayaran. Semua pengelolaan armada, rekening bank, dan laporan pendapatan dikumpulkan dalam satu dashboard admin. Pelanggan bisa memesan tanpa harus membuat akun, dan notifikasi status pesanan dikirim otomatis lewat WhatsApp dan Email.\n\nAplikasi berjalan di browser dan responsif di ponsel, karena banyak pelanggan mengaksesnya dari HP. Seluruh data transaksi, dokumen KTP/SIM, dan bukti pembayaran disimpan dengan aman menggunakan Laravel dan MySQL, dengan pembatasan akses ketat antara Admin dan Pelanggan.',
-      en: 'Horizon Car Rental was born from the struggles of car rental business owners who still relied on manual bookkeeping. Double bookings were common, payment proofs were scattered, and late fee calculations were prone to errors. They needed a reliable system that was still simple to use.\n\nI designed a three-step flow: choose a car, upload documents, and verify payment. All fleet management, bank accounts, and revenue reports are centralized in one admin dashboard. Customers can book without creating an account, and order status notifications are sent automatically via WhatsApp and Email.\n\nThe application runs in the browser and is responsive on mobile, as many customers access it from their phones. All transaction data, ID documents (KTP/SIM), and payment proofs are securely stored using Laravel and MySQL, with strict access control between Admin and Customers.',
+      id: 'Horizon Car Rental lahir dari permasalahan pemilik usaha rental mobil yang masih mengandalkan pencatatan manual. Jadwal sewa sering bentrok, bukti transfer tercecer, dan perhitungan denda keterlambatan rawan salah hitung. Mereka butuh sistem yang bisa diandalkan, tetapi tetap sederhana untuk digunakan.\n\nSaya merancang alur tiga langkah: pilih mobil, unggah dokumen, dan verifikasi pembayaran. Semua pengelolaan armada, rekening bank, dan laporan pendapatan dikumpulkan dalam satu dashboard admin. Pelanggan bisa memesan tanpa harus membuat akun, dan notifikasi status pesanan dikirim otomatis lewat WhatsApp dan Email.\n\nAplikasi berjalan di browser dan responsif di ponsel, karena banyak pelanggan mengaksesnya dari HP. Seluruh data transaksi, dokumen KTP/SIM, dan bukti pembayaran disimpan dengan aman menggunakan Laravel dan MySQL, dengan pembatasan akses ketat antara Admin dan Pelanggan. Untuk pengalaman lengkap, Anda dapat mencoba demo langsung atau melihat video demo untuk fitur yang lebih lengkap.',
+      en: 'Horizon Car Rental was born from the struggles of car rental business owners who still relied on manual bookkeeping. Double bookings were common, payment proofs were scattered, and late fee calculations were prone to errors. They needed a reliable system that was still simple to use.\n\nI designed a three-step flow: choose a car, upload documents, and verify payment. All fleet management, bank accounts, and revenue reports are centralized in one admin dashboard. Customers can book without creating an account, and order status notifications are sent automatically via WhatsApp and Email.\n\nThe application runs in the browser and is responsive on mobile, as many customers access it from their phones. All transaction data, ID documents (KTP/SIM), and payment proofs are securely stored using Laravel and MySQL, with strict access control between Admin and Customers. For the complete experience, you can try the live demo or watch the demo video for more comprehensive features.',
     },
+    nextSteps: [
+      {
+        id: 'Notifikasi WhatsApp & Email: Fitur ini tidak aktif di versi demo; silakan lihat video demo untuk pengalaman lengkap.',
+        en: 'WhatsApp & Email Notifications: This feature is disabled in the live demo; please refer to the demo video for the complete experience.',
+      },
+      {
+        id: 'Invoice PDF: Pembuatan invoice otomatis yang bisa diunduh pelanggan.',
+        en: 'PDF Invoice: Automated invoice generation available for download.',
+      },
+      {
+        id: 'Ulasan & Rating: Fitur bagi pelanggan untuk memberi penilaian setelah pesanan selesai.',
+        en: 'Reviews & Ratings: Allows customers to rate and review after completing an order.',
+      },
+      {
+        id: 'Lacak Pesanan Tamu: Halaman khusus untuk Tamu (tanpa login) memantau status pesanan.',
+        en: 'Guest Order Tracking: A dedicated page for Guests (without login) to track their order status.',
+      },
+      {
+        id: 'Riwayat Pesanan Pelanggan: Dashboard "Pesanan Saya" untuk pelanggan yang sudah login.',
+        en: 'Customer Order History: A "My Orders" dashboard for logged-in customers.',
+      },
+    ],
     category: 'web',
     techStack: ['Laravel', 'MySQL', 'Tailwind CSS','Alpine.js'],
     cover: '/images/projects/Car-rental-1.webp',

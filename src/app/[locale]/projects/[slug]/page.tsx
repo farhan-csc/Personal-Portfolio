@@ -138,6 +138,25 @@ export default async function ProjectDetailPage({
             </div>
           </div>
 
+          {project.nextSteps && project.nextSteps.length > 0 ? (
+            <div className="mt-12 grid gap-10 lg:grid-cols-[0.45fr_1fr] lg:gap-16">
+              <h2 className="heading text-[clamp(1.5rem,3vw,2rem)]">
+                {dict.projectDetail.nextSteps}
+              </h2>
+              <ul className="space-y-3 text-[15px] leading-relaxed lg:text-base">
+                {project.nextSteps.map((step, i) => (
+                  <li key={i} className="flex gap-3">
+                    <span
+                      aria-hidden
+                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink/40"
+                    />
+                    <span>{localize(locale, step)}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+
           {project.gallery.length > 0 ? (
             <section className="mt-16 lg:mt-20">
               <h2 className="label text-muted">
